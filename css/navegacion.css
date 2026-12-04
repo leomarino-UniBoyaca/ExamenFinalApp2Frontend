@@ -1,0 +1,142 @@
+/* Estilos de la cabecera con menu y del panel de inicio (usa las variables de base.css) */
+
+/* Mientras js/navegacion.js confirma la sesion el contenido permanece oculto */
+body.verificando > * {
+    visibility: hidden;
+}
+
+body.verificando::before {
+    content: "Verificando sesión...";
+    display: block;
+    padding: 2rem;
+    text-align: center;
+}
+
+
+/* Cabecera: la fila de marca y usuario va arriba y el menu pegado al borde inferior */
+.cabecera-app {
+    padding-bottom: 0;
+}
+
+.cabecera-fila {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+}
+
+.marca {
+    color: var(--blanco);
+    text-decoration: none;
+}
+
+.marca-titulo {
+    display: block;
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.marca-sub {
+    display: block;
+    font-size: 0.875rem;
+    color: var(--gris-claro);
+}
+
+.usuario-sesion {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.usuario-datos {
+    text-align: right;
+    line-height: 1.3;
+}
+
+.usuario-nombre {
+    display: block;
+    font-weight: 600;
+}
+
+.usuario-rol {
+    display: block;
+    font-size: 0.875rem;
+    color: var(--gris-claro);
+    text-transform: capitalize;
+}
+
+
+/* Menu de modulos */
+.menu ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    padding: 0;
+    margin: 0.75rem 0 0;
+    list-style: none;
+}
+
+.menu a {
+    display: block;
+    padding: 0.6rem 1rem;
+    color: var(--gris-claro);
+    text-decoration: none;
+    border-bottom: 3px solid transparent;
+}
+
+.menu a:hover {
+    color: var(--blanco);
+    border-bottom-color: var(--gris-medio);
+}
+
+.menu a[aria-current="page"] {
+    font-weight: 600;
+    color: var(--blanco);
+    border-bottom-color: var(--blanco);
+}
+
+/* El anillo de enfoque negro no se veria sobre la cabecera negra */
+.cabecera-app :focus-visible {
+    outline-color: var(--blanco);
+}
+
+
+/* Tarjetas de acceso a los modulos en el panel de inicio */
+.rejilla {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.modulo-tarjeta {
+    display: block;
+    padding: 1.25rem;
+    color: var(--negro);
+    text-decoration: none;
+    background: var(--blanco);
+    border: 1px solid var(--gris-claro);
+    border-radius: var(--radio);
+}
+
+.modulo-tarjeta:hover {
+    border-color: var(--negro);
+}
+
+.modulo-tarjeta h3 {
+    margin: 0 0 0.25rem;
+}
+
+.modulo-tarjeta p {
+    margin: 0;
+    color: var(--gris-oscuro);
+}
+
+
+/* Titulo de una seccion que no va dentro de una tarjeta */
+.titulo-seccion {
+    margin: 0 0 0.75rem;
+    font-size: 1.25rem;
+}

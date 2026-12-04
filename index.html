@@ -3,19 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Gestión de Incapacidades Médicas</title>
+    <title>Inicio - Gestión de Incapacidades Médicas</title>
     <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/navegacion.css">
 </head>
-<body>
+<body class="verificando">
 
-    <header class="cabecera">
-        <div class="contenedor">
-            <h1>Gestión de Incapacidades Médicas</h1>
-            <p>Corporate Solutions</p>
-        </div>
-    </header>
+    <!-- La cabecera con el menu la dibuja js/navegacion.js una vez confirmada la sesion -->
+    <header id="cabecera-app" class="cabecera cabecera-app"></header>
 
     <main class="contenedor">
+
+        <!-- Saludo y accesos a los modulos: los llena js/panel.js -->
+        <section class="tarjeta" aria-labelledby="titulo-inicio">
+            <h1 id="titulo-inicio">Inicio</h1>
+            <p id="saludo"></p>
+        </section>
+
+        <h2 class="titulo-seccion">Módulos</h2>
+        <div id="modulos-panel" class="rejilla"></div>
 
         <!-- Panel de verificacion: lo llena js/inicio.js consultando /estado de cada microservicio -->
         <section class="tarjeta" aria-labelledby="titulo-servicios">
@@ -52,6 +58,8 @@
     <script src="js/sesion.js" defer></script>
     <script src="js/mensajes.js" defer></script>
     <script src="js/api.js" defer></script>
+    <script src="js/navegacion.js" defer></script>
+    <script src="js/panel.js" defer></script>
     <script src="js/inicio.js" defer></script>
 
 </body>
