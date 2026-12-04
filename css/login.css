@@ -1,0 +1,55 @@
+/* Estilos propios de login.html (usa las variables de base.css) */
+
+/* La pagina ocupa toda la altura para centrar la tarjeta bajo la cabecera */
+.pagina-login {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.login-contenedor {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem 1rem;
+}
+
+.login-tarjeta {
+    width: 100%;
+    max-width: 420px;
+    margin-bottom: 0;
+}
+
+
+/* Campo de contrasena con el boton para mostrarla u ocultarla */
+.campo-contrasena {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.campo-contrasena input {
+    flex: 1;
+    min-width: 0;
+}
+
+.campo-contrasena .boton {
+    padding-left: 0.8rem;
+    padding-right: 0.8rem;
+}
+
+
+/* Boton que ocupa todo el ancho de la tarjeta */
+.boton-ancho {
+    width: 100%;
+}
+
+
+/* Aviso con el error devuelto por el servicio (se oculta con el atributo hidden) */
+.aviso {
+    padding: 0.75rem 1rem;
+    margin-bottom: 1rem;
+    background: var(--blanco);
+    border: 2px dashed var(--negro);
+    border-radius: var(--radio);
+}

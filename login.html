@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Iniciar sesión - Gestión de Incapacidades Médicas</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/login.css">
+</head>
+<body class="pagina-login">
+
+    <header class="cabecera">
+        <div class="contenedor">
+            <h1>Gestión de Incapacidades Médicas</h1>
+            <p>Corporate Solutions</p>
+        </div>
+    </header>
+
+    <main class="login-contenedor">
+
+        <!-- Formulario de acceso: la validacion y el envio los hace js/login.js -->
+        <section class="tarjeta login-tarjeta" aria-labelledby="titulo-login">
+            <h2 id="titulo-login">Iniciar sesión</h2>
+            <p>Ingrese su usuario o correo y su contraseña para acceder al sistema.</p>
+
+            <!-- Aqui js/login.js muestra los errores que devuelve el servicio -->
+            <div id="aviso-login" class="aviso" role="alert" hidden></div>
+
+            <form id="formulario-login" novalidate>
+
+                <div class="campo">
+                    <label for="usuario">Usuario o correo</label>
+                    <input type="text" id="usuario" name="usuario" maxlength="150" autocomplete="username" autofocus>
+                </div>
+
+                <div class="campo">
+                    <label for="contrasena">Contraseña</label>
+                    <div class="campo-contrasena">
+                        <input type="password" id="contrasena" name="contrasena" autocomplete="current-password">
+                        <button type="button" id="boton-ver-clave" class="boton boton-secundario" aria-controls="contrasena" aria-pressed="false">Mostrar</button>
+                    </div>
+                </div>
+
+                <button type="submit" id="boton-ingresar" class="boton boton-ancho">Ingresar</button>
+
+            </form>
+        </section>
+
+    </main>
+
+    <!-- Zona donde js/mensajes.js muestra los mensajes de exito y de error -->
+    <div id="zona-mensajes" aria-live="polite"></div>
+
+    <!-- El orden importa: cada archivo usa los que van antes -->
+    <script src="js/config.js" defer></script>
+    <script src="js/sesion.js" defer></script>
+    <script src="js/mensajes.js" defer></script>
+    <script src="js/api.js" defer></script>
+    <script src="js/formularios.js" defer></script>
+    <script src="js/login.js" defer></script>
+
+</body>
+</html>
