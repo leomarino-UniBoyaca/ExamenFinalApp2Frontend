@@ -1,0 +1,99 @@
+/* Estilos que comparten las paginas de los modulos (usa las variables de base.css) */
+
+/* Titulo de la pagina con el boton de accion a la derecha */
+.barra-titulo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.barra-titulo h1 {
+    margin: 0;
+}
+
+
+/* Los enlaces con clase "boton" se ven igual que los botones */
+a.boton {
+    display: inline-block;
+    text-decoration: none;
+}
+
+.boton-pequeno {
+    padding: 0.25rem 0.6rem;
+    font-size: 0.875rem;
+}
+
+
+/* Filtros: los campos se acomodan en columnas segun el ancho disponible */
+.filtros {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+    align-items: end;
+}
+
+.filtros .campo {
+    margin-bottom: 0;
+}
+
+.filtros-botones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+
+/* Tablas de listados: con celdas mas compactas para que quepan todas las columnas en pantallas de escritorio */
+.tabla-ancha {
+    min-width: 860px;
+    font-size: 0.9375rem;
+}
+
+/* Los correos largos pueden partirse en cualquier punto, el resto de datos se mantiene entero */
+.tabla-ancha .celda-correo {
+    min-width: 8rem;
+    overflow-wrap: anywhere;
+}
+
+.tabla-ancha th,
+.tabla-ancha td {
+    padding: 0.5rem 0.5rem;
+}
+
+.acciones-tabla {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    min-width: 5.5rem;
+}
+
+.acciones-tabla .boton {
+    text-align: center;
+}
+
+.resumen {
+    margin: 0 0 0.75rem;
+    color: var(--gris-oscuro);
+}
+
+.celda-vacia {
+    padding: 1.5rem;
+    text-align: center;
+    color: var(--gris-oscuro);
+}
+
+.fila-inactiva td {
+    color: var(--gris-oscuro);
+}
+
+
+/* Estado inactivo: borde punteado, igual que las etiquetas de falla de base.css */
+.etiqueta-inactivo {
+    color: var(--negro);
+    background: var(--blanco);
+    border-style: dashed;
+    border-width: 2px;
+}

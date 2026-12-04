@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Empleados - Gestión de Incapacidades Médicas</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/navegacion.css">
+    <link rel="stylesheet" href="css/modulos.css">
+</head>
+<body class="verificando">
+
+    <!-- La cabecera con el menu la dibuja js/navegacion.js una vez confirmada la sesion -->
+    <header id="cabecera-app" class="cabecera cabecera-app"></header>
+
+    <main class="contenedor">
+
+        <div class="barra-titulo">
+            <h1>Empleados</h1>
+            <a class="boton" href="empleado-formulario.html">Nuevo empleado</a>
+        </div>
+
+        <!-- Filtros: los lee js/empleados.js y los envia como parametros de GET /empleados -->
+        <section class="tarjeta" aria-labelledby="titulo-filtros">
+            <h2 id="titulo-filtros" class="titulo-seccion">Filtros</h2>
+
+            <form id="formulario-filtros" class="filtros">
+                <div class="campo">
+                    <label for="documento">Documento</label>
+                    <input type="text" id="documento" name="documento" maxlength="30">
+                </div>
+
+                <div class="campo">
+                    <label for="area">Área</label>
+                    <input type="text" id="area" name="area" maxlength="100">
+                </div>
+
+                <div class="campo">
+                    <label for="estado">Estado</label>
+                    <select id="estado" name="estado">
+                        <option value="">Todos</option>
+                        <option value="activo">Activo</option>
+                        <option value="inactivo">Inactivo</option>
+                    </select>
+                </div>
+
+                <div class="filtros-botones">
+                    <button type="submit" class="boton">Filtrar</button>
+                    <button type="button" id="boton-limpiar" class="boton boton-secundario">Limpiar</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Listado: la tabla la llena js/empleados.js con la respuesta de ms-empleados -->
+        <section class="tarjeta" aria-labelledby="titulo-listado">
+            <h2 id="titulo-listado" class="titulo-seccion">Listado</h2>
+            <p id="resumen-empleados" class="resumen" aria-live="polite"></p>
+
+            <div class="tabla-contenedor">
+                <table class="tabla-ancha">
+                    <caption class="solo-lectores">Listado de empleados</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Documento</th>
+                            <th scope="col">Nombre</th>
+                            <th scope="col">Correo</th>
+                            <th scope="col">Teléfono</th>
+                            <th scope="col">Cargo</th>
+                            <th scope="col">Área</th>
+                            <th scope="col">Ingreso</th>
+                            <th scope="col">Estado</th>
+                            <th scope="col">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="lista-empleados"></tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Zona donde js/mensajes.js muestra los mensajes de exito y de error -->
+    <div id="zona-mensajes" aria-live="polite"></div>
+
+    <!-- El orden importa: cada archivo usa los que van antes -->
+    <script src="js/config.js" defer></script>
+    <script src="js/sesion.js" defer></script>
+    <script src="js/mensajes.js" defer></script>
+    <script src="js/api.js" defer></script>
+    <script src="js/navegacion.js" defer></script>
+    <script src="js/utilidades.js" defer></script>
+    <script src="js/empleados.js" defer></script>
+
+</body>
+</html>
