@@ -1,0 +1,285 @@
+/* Estilos base del frontend: blanco y negro, sin librerias externas */
+
+/* Colores y medidas que se reutilizan en todo el archivo */
+:root {
+    --negro: #111111;
+    --gris-oscuro: #444444;
+    --gris-medio: #767676;
+    --gris-claro: #d9d9d9;
+    --gris-fondo: #f4f4f4;
+    --blanco: #ffffff;
+    --radio: 4px;
+    --ancho-maximo: 1100px;
+}
+
+
+/* Reinicio basico */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--negro);
+    background: var(--gris-fondo);
+}
+
+h1,
+h2,
+h3 {
+    margin: 0 0 0.5rem;
+    line-height: 1.25;
+}
+
+p {
+    margin: 0 0 1rem;
+}
+
+
+/* Contenedor central y cabecera */
+.contenedor {
+    width: 100%;
+    max-width: var(--ancho-maximo);
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+.cabecera {
+    padding: 1.25rem 0;
+    color: var(--blanco);
+    background: var(--negro);
+}
+
+.cabecera h1 {
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+.cabecera p {
+    margin: 0;
+    color: var(--gris-claro);
+}
+
+main.contenedor {
+    padding-top: 1.5rem;
+    padding-bottom: 2rem;
+}
+
+
+/* Tarjeta: bloque con borde donde va cada seccion */
+.tarjeta {
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    background: var(--blanco);
+    border: 1px solid var(--gris-claro);
+    border-radius: var(--radio);
+}
+
+
+/* Tablas (se envuelven en .tabla-contenedor para que se desplacen en pantallas pequenas) */
+.tabla-contenedor {
+    overflow-x: auto;
+    margin-bottom: 1rem;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 0.6rem 0.75rem;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--gris-claro);
+}
+
+th {
+    font-weight: 600;
+    background: var(--gris-fondo);
+    border-bottom: 2px solid var(--negro);
+}
+
+
+/* Etiquetas de estado: el ok va relleno y la falla va con borde punteado */
+.etiqueta {
+    display: inline-block;
+    padding: 0.1rem 0.6rem;
+    font-size: 0.875rem;
+    border: 1px solid var(--negro);
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+.etiqueta-ok {
+    color: var(--blanco);
+    background: var(--negro);
+}
+
+.etiqueta-falla {
+    color: var(--negro);
+    background: var(--blanco);
+    border-style: dashed;
+    border-width: 2px;
+}
+
+
+/* Botones */
+.acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.boton {
+    padding: 0.55rem 1.1rem;
+    font: inherit;
+    color: var(--blanco);
+    background: var(--negro);
+    border: 1px solid var(--negro);
+    border-radius: var(--radio);
+    cursor: pointer;
+}
+
+.boton:hover {
+    background: var(--gris-oscuro);
+}
+
+.boton:disabled {
+    color: var(--gris-medio);
+    background: var(--gris-claro);
+    border-color: var(--gris-claro);
+    cursor: not-allowed;
+}
+
+.boton-secundario {
+    color: var(--negro);
+    background: var(--blanco);
+}
+
+.boton-secundario:hover {
+    background: var(--gris-fondo);
+}
+
+
+/* Formularios (los usan los modulos que se agregan mas adelante) */
+label {
+    display: block;
+    margin-bottom: 0.25rem;
+    font-weight: 600;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 0.5rem 0.6rem;
+    font: inherit;
+    color: var(--negro);
+    background: var(--blanco);
+    border: 1px solid var(--gris-medio);
+    border-radius: var(--radio);
+}
+
+textarea {
+    min-height: 6rem;
+    resize: vertical;
+}
+
+.campo {
+    margin-bottom: 1rem;
+}
+
+.campo-error input,
+.campo-error select,
+.campo-error textarea {
+    border: 2px solid var(--negro);
+}
+
+.texto-error {
+    margin: 0.25rem 0 0;
+    font-size: 0.875rem;
+    font-style: italic;
+}
+
+:focus-visible {
+    outline: 3px solid var(--negro);
+    outline-offset: 2px;
+}
+
+
+/* Mensajes de exito y de error (los crea js/mensajes.js) */
+#zona-mensajes {
+    position: fixed;
+    bottom: 1rem;
+    right: 1rem;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    width: calc(100% - 2rem);
+    max-width: 380px;
+}
+
+.mensaje {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    background: var(--blanco);
+    border: 2px solid var(--negro);
+    border-radius: var(--radio);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+.mensaje-exito {
+    border-left-width: 8px;
+}
+
+.mensaje-error {
+    border-style: dashed;
+    border-left-width: 8px;
+}
+
+.mensaje-cerrar {
+    padding: 0 0.25rem;
+    font-size: 1.25rem;
+    line-height: 1;
+    color: var(--negro);
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+
+/* Texto solo para lectores de pantalla */
+.solo-lectores {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+
+/* Pantallas pequenas */
+@media (max-width: 600px) {
+    .tarjeta {
+        padding: 1rem;
+    }
+
+    .cabecera h1 {
+        font-size: 1.25rem;
+    }
+}

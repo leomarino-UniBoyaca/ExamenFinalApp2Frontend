@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gestión de Incapacidades Médicas</title>
+    <link rel="stylesheet" href="css/base.css">
+</head>
+<body>
+
+    <header class="cabecera">
+        <div class="contenedor">
+            <h1>Gestión de Incapacidades Médicas</h1>
+            <p>Corporate Solutions</p>
+        </div>
+    </header>
+
+    <main class="contenedor">
+
+        <!-- Panel de verificacion: lo llena js/inicio.js consultando /estado de cada microservicio -->
+        <section class="tarjeta" aria-labelledby="titulo-servicios">
+            <h2 id="titulo-servicios">Estado de los servicios</h2>
+            <p>Verifica que cada microservicio responda y que sus bases de datos estén conectadas.</p>
+
+            <div class="tabla-contenedor">
+                <table>
+                    <caption class="solo-lectores">Estado de cada microservicio</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Servicio</th>
+                            <th scope="col">Dirección</th>
+                            <th scope="col">Estado</th>
+                            <th scope="col">Detalle</th>
+                        </tr>
+                    </thead>
+                    <tbody id="lista-servicios"></tbody>
+                </table>
+            </div>
+
+            <div class="acciones">
+                <button type="button" id="boton-verificar" class="boton">Verificar de nuevo</button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Zona donde js/mensajes.js muestra los mensajes de exito y de error -->
+    <div id="zona-mensajes" aria-live="polite"></div>
+
+    <!-- El orden importa: cada archivo usa los que van antes -->
+    <script src="js/config.js" defer></script>
+    <script src="js/sesion.js" defer></script>
+    <script src="js/mensajes.js" defer></script>
+    <script src="js/api.js" defer></script>
+    <script src="js/inicio.js" defer></script>
+
+</body>
+</html>
