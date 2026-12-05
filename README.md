@@ -1,6 +1,6 @@
 # frontend-incapacidades
 
-Aplicación web de gestión de incapacidades médicas de "Corporate Solutions". Consume por medio de `fetch` los cuatro microservicios del proyecto (ms-auth, ms-empleados, ms-incapacidades y ms-seguimiento). Está hecha solo con HTML5, CSS3 y JavaScript sin librerías externas.
+Aplicación web de gestión de incapacidades médicas de "Corporate Solutions". Consume por medio de `fetch` los cuatro microservicios del proyecto (ms-auth, ms-empleados, ms-incapacidades y ms-seguimiento). Está hecha solo con HTML5, CSS3 y JavaScript.
 
 ## Puesta en marcha
 
