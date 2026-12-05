@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Empleado - Gestión de Incapacidades Médicas</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/navegacion.css">
+    <link rel="stylesheet" href="css/modulos.css">
+    <link rel="stylesheet" href="css/formularios.css">
+</head>
+<body class="verificando">
+
+    <!-- La cabecera con el menu la dibuja js/navegacion.js una vez confirmada la sesion -->
+    <header id="cabecera-app" class="cabecera cabecera-app"></header>
+
+    <main class="contenedor">
+
+        <div class="barra-titulo">
+            <h1 id="titulo-pagina">Nuevo empleado</h1>
+            <a class="boton boton-secundario" href="empleados.html">Volver al listado</a>
+        </div>
+
+        <!-- Formulario: js/empleado-formulario.js lo valida y lo envia a ms-empleados (POST para crear, PUT para editar) -->
+        <section class="tarjeta" aria-labelledby="titulo-datos">
+            <h2 id="titulo-datos" class="titulo-seccion">Datos del empleado</h2>
+
+            <form id="formulario-empleado" novalidate>
+                <div class="formulario-rejilla">
+
+                    <div class="campo">
+                        <label for="nombres">Nombres</label>
+                        <input type="text" id="nombres" name="nombres" maxlength="100" autocomplete="off">
+                    </div>
+
+                    <div class="campo">
+                        <label for="apellidos">Apellidos</label>
+                        <input type="text" id="apellidos" name="apellidos" maxlength="100" autocomplete="off">
+                    </div>
+
+                    <div class="campo">
+                        <label for="documento">Documento de identificación</label>
+                        <input type="text" id="documento" name="documento" maxlength="30" autocomplete="off">
+                        <p class="ayuda">Entre 5 y 30 letras o números.</p>
+                    </div>
+
+                    <div class="campo">
+                        <label for="correo">Correo electrónico</label>
+                        <input type="email" id="correo" name="correo" maxlength="150" autocomplete="off">
+                    </div>
+
+                    <div class="campo">
+                        <label for="telefono">Teléfono</label>
+                        <input type="tel" id="telefono" name="telefono" maxlength="30" autocomplete="off">
+                        <p class="ayuda">Entre 7 y 15 dígitos, puede iniciar con +.</p>
+                    </div>
+
+                    <div class="campo">
+                        <label for="cargo">Cargo</label>
+                        <input type="text" id="cargo" name="cargo" maxlength="100" autocomplete="off">
+                    </div>
+
+                    <div class="campo">
+                        <label for="area">Área</label>
+                        <input type="text" id="area" name="area" maxlength="100" autocomplete="off">
+                    </div>
+
+                    <div class="campo">
+                        <label for="fecha_ingreso">Fecha de ingreso</label>
+                        <input type="date" id="fecha_ingreso" name="fecha_ingreso" min="1950-01-01">
+                    </div>
+
+                    <!-- El estado solo se muestra al editar, un empleado nuevo siempre inicia activo -->
+                    <div class="campo" id="contenedor-estado" hidden>
+                        <label for="estado">Estado</label>
+                        <select id="estado" name="estado">
+                            <option value="activo">Activo</option>
+                            <option value="inactivo">Inactivo</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="barra-botones">
+                    <button type="submit" id="boton-guardar" class="boton">Guardar empleado</button>
+                    <a class="boton boton-secundario" href="empleados.html">Cancelar</a>
+                </div>
+            </form>
+        </section>
+
+    </main>
+
+    <!-- Zona donde js/mensajes.js muestra los mensajes de exito y de error -->
+    <div id="zona-mensajes" aria-live="polite"></div>
+
+    <!-- El orden importa: cada archivo usa los que van antes -->
+    <script src="js/config.js" defer></script>
+    <script src="js/sesion.js" defer></script>
+    <script src="js/mensajes.js" defer></script>
+    <script src="js/api.js" defer></script>
+    <script src="js/navegacion.js" defer></script>
+    <script src="js/formularios.js" defer></script>
+    <script src="js/validaciones.js" defer></script>
+    <script src="js/empleado-formulario.js" defer></script>
+
+</body>
+</html>

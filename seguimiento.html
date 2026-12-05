@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Seguimiento - Gestión de Incapacidades Médicas</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/navegacion.css">
+    <link rel="stylesheet" href="css/modulos.css">
+    <link rel="stylesheet" href="css/formularios.css">
+    <link rel="stylesheet" href="css/estados.css">
+</head>
+<body class="verificando">
+
+    <!-- La cabecera con el menu la dibuja js/navegacion.js una vez confirmada la sesion -->
+    <header id="cabecera-app" class="cabecera cabecera-app"></header>
+
+    <main class="contenedor">
+
+        <div class="barra-titulo">
+            <h1>Seguimiento</h1>
+        </div>
+
+        <!-- Registro: js/seguimiento.js lo valida y lo envia a ms-seguimiento (POST /seguimientos), que tambien actualiza el estado de la incapacidad -->
+        <section class="tarjeta" aria-labelledby="titulo-registro">
+            <h2 id="titulo-registro" class="titulo-seccion">Registrar seguimiento</h2>
+
+            <form id="formulario-seguimiento" novalidate>
+                <div class="formulario-rejilla">
+
+                    <div class="campo campo-completo">
+                        <label for="incapacidad_id">Incapacidad</label>
+                        <select id="incapacidad_id" name="incapacidad_id"></select>
+                        <p class="ayuda">Las incapacidades finalizadas no admiten más seguimientos.</p>
+                    </div>
+
+                    <div class="campo">
+                        <label for="fecha">Fecha</label>
+                        <input type="date" id="fecha" name="fecha" min="2000-01-01">
+                    </div>
+
+                    <div class="campo">
+                        <label for="estado">Estado actualizado</label>
+                        <select id="estado" name="estado"></select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="usuario_responsable">Usuario responsable</label>
+                        <input type="text" id="usuario_responsable" name="usuario_responsable" maxlength="100" autocomplete="off">
+                    </div>
+
+                    <div class="campo campo-completo">
+                        <label for="comentario">Comentario</label>
+                        <textarea id="comentario" name="comentario" maxlength="1000"></textarea>
+                    </div>
+
+                </div>
+
+                <div class="barra-botones">
+                    <button type="submit" id="boton-guardar" class="boton">Registrar seguimiento</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Filtros: los lee js/seguimiento.js y los envia como parametros de GET /seguimientos -->
+        <section class="tarjeta" aria-labelledby="titulo-filtros">
+            <h2 id="titulo-filtros" class="titulo-seccion">Historial</h2>
+
+            <form id="formulario-filtros" class="filtros" novalidate>
+                <div class="campo">
+                    <label for="filtro_incapacidad">Incapacidad</label>
+                    <select id="filtro_incapacidad" name="filtro_incapacidad"></select>
+                </div>
+
+                <div class="campo">
+                    <label for="filtro_estado">Estado</label>
+                    <select id="filtro_estado" name="filtro_estado"></select>
+                </div>
+
+                <div class="campo">
+                    <label for="fecha_desde">Fecha desde</label>
+                    <input type="date" id="fecha_desde" name="fecha_desde">
+                </div>
+
+                <div class="campo">
+                    <label for="fecha_hasta">Fecha hasta</label>
+                    <input type="date" id="fecha_hasta" name="fecha_hasta">
+                </div>
+
+                <div class="campo">
+                    <label for="filtro_usuario">Responsable</label>
+                    <input type="text" id="filtro_usuario" name="filtro_usuario" maxlength="100">
+                </div>
+
+                <div class="filtros-botones">
+                    <button type="submit" class="boton">Filtrar</button>
+                    <button type="button" id="boton-limpiar" class="boton boton-secundario">Limpiar</button>
+                </div>
+            </form>
+
+            <!-- Resumen de la incapacidad escogida en el filtro: lo llena js/seguimiento.js -->
+            <div id="resumen-incapacidad" class="recuadro" hidden></div>
+
+            <p id="resumen-seguimientos" class="resumen" aria-live="polite"></p>
+
+            <div class="tabla-contenedor">
+                <table class="tabla-ancha">
+                    <caption class="solo-lectores">Historial de seguimientos</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Fecha</th>
+                            <th scope="col">Incapacidad</th>
+                            <th scope="col">Estado</th>
+                            <th scope="col">Comentario</th>
+                            <th scope="col">Responsable</th>
+                        </tr>
+                    </thead>
+                    <tbody id="lista-seguimientos"></tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Zona donde js/mensajes.js muestra los mensajes de exito y de error -->
+    <div id="zona-mensajes" aria-live="polite"></div>
+
+    <!-- El orden importa: cada archivo usa los que van antes -->
+    <script src="js/config.js" defer></script>
+    <script src="js/sesion.js" defer></script>
+    <script src="js/mensajes.js" defer></script>
+    <script src="js/api.js" defer></script>
+    <script src="js/navegacion.js" defer></script>
+    <script src="js/utilidades.js" defer></script>
+    <script src="js/formularios.js" defer></script>
+    <script src="js/validaciones.js" defer></script>
+    <script src="js/catalogos.js" defer></script>
+    <script src="js/seguimiento.js" defer></script>
+
+</body>
+</html>

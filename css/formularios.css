@@ -1,0 +1,61 @@
+/* Estilos de los formularios de los modulos y del historial de seguimientos (usa las variables de base.css) */
+
+/* Los campos se acomodan en columnas segun el ancho disponible */
+.formulario-rejilla {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 0 1rem;
+}
+
+/* Campo que ocupa todo el ancho de la rejilla (textos largos) */
+.campo-completo {
+    grid-column: 1 / -1;
+}
+
+.barra-botones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+.ayuda {
+    margin: 0.25rem 0 0;
+    font-size: 0.875rem;
+    color: var(--gris-oscuro);
+}
+
+
+/* Campos que no se pueden modificar (datos de la incapacidad que solo se consultan al editar) */
+input:disabled,
+select:disabled,
+textarea:disabled {
+    color: var(--gris-oscuro);
+    background: var(--gris-fondo);
+    cursor: not-allowed;
+}
+
+
+/* Recuadro con un dato calculado o un resumen (dias de incapacidad, estado actual) */
+.recuadro {
+    padding: 0.75rem 1rem;
+    margin-bottom: 1rem;
+    background: var(--gris-fondo);
+    border: 1px solid var(--gris-claro);
+    border-radius: var(--radio);
+}
+
+.recuadro p {
+    margin: 0;
+}
+
+
+/* Tabla de incapacidades y de seguimientos */
+.celda-comentario {
+    min-width: 14rem;
+    overflow-wrap: anywhere;
+}
+
+.celda-numero {
+    white-space: nowrap;
+}

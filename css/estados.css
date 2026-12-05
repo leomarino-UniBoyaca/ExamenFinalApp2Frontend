@@ -1,0 +1,42 @@
+/* Etiquetas de estado de las incapacidades (usa las variables de base.css) */
+/* Cada estado se distingue por su borde o su relleno, ademas del texto, porque la interfaz es solo blanco y negro */
+
+.estado {
+    display: inline-block;
+    padding: 0.1rem 0.6rem;
+    font-size: 0.875rem;
+    color: var(--negro);
+    background: var(--blanco);
+    border: 1px solid var(--negro);
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+/* Registrada: borde simple y fondo blanco */
+.estado-registrada {
+    background: var(--blanco);
+}
+
+/* En revision: borde punteado grueso */
+.estado-en_revision {
+    border-style: dashed;
+    border-width: 2px;
+}
+
+/* Aprobada: relleno negro */
+.estado-aprobada {
+    color: var(--blanco);
+    background: var(--negro);
+}
+
+/* Rechazada: borde doble */
+.estado-rechazada {
+    border-style: double;
+    border-width: 4px;
+}
+
+/* Finalizada: relleno gris */
+.estado-finalizada {
+    background: var(--gris-claro);
+    border-color: var(--gris-oscuro);
+}

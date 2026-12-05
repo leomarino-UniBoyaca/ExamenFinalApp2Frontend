@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Incapacidad - Gestión de Incapacidades Médicas</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/navegacion.css">
+    <link rel="stylesheet" href="css/modulos.css">
+    <link rel="stylesheet" href="css/formularios.css">
+    <link rel="stylesheet" href="css/estados.css">
+</head>
+<body class="verificando">
+
+    <!-- La cabecera con el menu la dibuja js/navegacion.js una vez confirmada la sesion -->
+    <header id="cabecera-app" class="cabecera cabecera-app"></header>
+
+    <main class="contenedor">
+
+        <div class="barra-titulo">
+            <h1 id="titulo-pagina">Nueva incapacidad</h1>
+            <a class="boton boton-secundario" href="incapacidades.html">Volver al listado</a>
+        </div>
+
+        <!-- Formulario: js/incapacidad-formulario.js lo valida y lo envia a ms-incapacidades (POST para registrar, PUT para editar) -->
+        <section class="tarjeta" aria-labelledby="titulo-datos">
+            <h2 id="titulo-datos" class="titulo-seccion">Datos de la incapacidad</h2>
+
+            <p id="nota-edicion" class="ayuda" hidden>Al editar solo se pueden modificar las fechas, las observaciones y el estado.</p>
+
+            <form id="formulario-incapacidad" novalidate>
+                <div class="formulario-rejilla">
+
+                    <div class="campo campo-completo">
+                        <label for="empleado_id">Empleado</label>
+                        <select id="empleado_id" name="empleado_id"></select>
+                        <p class="ayuda">Solo aparecen los empleados activos.</p>
+                    </div>
+
+                    <div class="campo">
+                        <label for="fecha_inicio">Fecha de inicio</label>
+                        <input type="date" id="fecha_inicio" name="fecha_inicio" min="2000-01-01">
+                    </div>
+
+                    <div class="campo">
+                        <label for="fecha_fin">Fecha de fin</label>
+                        <input type="date" id="fecha_fin" name="fecha_fin" min="2000-01-01">
+                    </div>
+
+                    <div class="campo">
+                        <label for="tipo">Tipo de incapacidad</label>
+                        <select id="tipo" name="tipo"></select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="entidad_medica">Entidad médica</label>
+                        <input type="text" id="entidad_medica" name="entidad_medica" maxlength="150" autocomplete="off">
+                    </div>
+
+                    <div class="campo campo-completo">
+                        <label for="diagnostico_general">Diagnóstico general</label>
+                        <textarea id="diagnostico_general" name="diagnostico_general" maxlength="1000"></textarea>
+                    </div>
+
+                    <div class="campo campo-completo">
+                        <label for="observaciones">Observaciones (opcional)</label>
+                        <textarea id="observaciones" name="observaciones" maxlength="1000"></textarea>
+                    </div>
+
+                    <!-- El estado solo se muestra al editar, una incapacidad nueva siempre inicia como registrada -->
+                    <div class="campo" id="contenedor-estado" hidden>
+                        <label for="estado">Estado</label>
+                        <select id="estado" name="estado"></select>
+                    </div>
+
+                </div>
+
+                <!-- Dias calculados con las fechas escogidas (el servicio vuelve a calcularlos al guardar) -->
+                <div class="recuadro">
+                    <p id="dias-calculados" aria-live="polite">Días de incapacidad: seleccione las fechas para calcularlos</p>
+                </div>
+
+                <div class="barra-botones">
+                    <button type="submit" id="boton-guardar" class="boton">Guardar incapacidad</button>
+                    <a class="boton boton-secundario" href="incapacidades.html">Cancelar</a>
+                </div>
+            </form>
+        </section>
+
+    </main>
+
+    <!-- Zona donde js/mensajes.js muestra los mensajes de exito y de error -->
+    <div id="zona-mensajes" aria-live="polite"></div>
+
+    <!-- El orden importa: cada archivo usa los que van antes -->
+    <script src="js/config.js" defer></script>
+    <script src="js/sesion.js" defer></script>
+    <script src="js/mensajes.js" defer></script>
+    <script src="js/api.js" defer></script>
+    <script src="js/navegacion.js" defer></script>
+    <script src="js/formularios.js" defer></script>
+    <script src="js/validaciones.js" defer></script>
+    <script src="js/catalogos.js" defer></script>
+    <script src="js/incapacidad-formulario.js" defer></script>
+
+</body>
+</html>
